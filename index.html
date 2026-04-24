@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhys Steven Felizardo - Cinematic Video Editor Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --secondary-dark: #1a1f3a;
+            --tertiary-dark: #242a45;
+            --accent-cyan: #00d9ff;
+            --accent-blue: #0099ff;
+            --accent-purple: #a855f7;
+            --text-light: #e0e7ff;
+            --text-muted: #a0aec0;
+            --glass-bg: rgba(15, 23, 42, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-mode {
+            --primary-dark: #f8f9fa;
+            --secondary-dark: #ffffff;
+            --tertiary-dark: #f0f4f8;
+            --accent-cyan: #0088cc;
+            --accent-blue: #0055aa;
+            --accent-purple: #7c3aed;
+            --text-light: #1a202c;
+            --text-muted: #4a5568;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a1f3a 50%, var(--secondary-dark) 100%);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ==================== CURSOR GLOW ==================== */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            filter: blur(80px);
+            transform: translate(-50%, -50%);
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 217, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            width: 50px;
+            height: 28px;
+            background: var(--tertiary-dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .toggle-circle {
+            width: 24px;
+            height: 24px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .theme-toggle.dark .toggle-circle {
+            transform: translateX(22px);
+        }
+
+        .theme-toggle span {
+            font-size: 0.8rem;
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        main {
+            margin-top: 80px;
+            min-height: 100vh;
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .home-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: none;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .home-section.active-section {
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* ==================== SEARCH BAR ==================== */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 500px;
+            padding: 1rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3),
+                        inset 0 0 20px rgba(0, 217, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        .search-bar::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* ==================== TAG BUTTONS ==================== */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+            animation: fadeInUp 1.2s ease forwards;
+        }
+
+        .tag-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            color: var(--text-light);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tag-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .tag-btn:hover::before {
+            left: 100%;
+        }
+
+        .tag-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5),
+                        inset 0 0 20px rgba(0, 217, 255, 0.2);
+            transform: scale(1.05) translateY(-2px);
+        }
+
+        .tag-btn.active {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.8),
+                        0 0 60px rgba(0, 217, 255, 0.4);
+        }
+
+        /* ==================== CATEGORY BUTTONS ==================== */
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            color: var(--text-light);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .category-btn:hover::before {
+            left: 100%;
+        }
+
+        .category-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5),
+                        inset 0 0 20px rgba(0, 217, 255, 0.2);
+            transform: scale(1.08) translateY(-5px);
+        }
+
+        .category-btn.active {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.8),
+                        0 0 60px rgba(0, 217, 255, 0.4);
+        }
+
+        /* ==================== BENTO GRID ==================== */
+        .edits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .edits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .edits-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .edit-card:nth-child(1) {
+                grid-column: span 1;
+            }
+
+            .edit-card:nth-child(2) {
+                grid-column: span 1;
+            }
+
+            .edit-card:nth-child(3) {
+                grid-column: span 1;
+            }
+
+            .edit-card:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            .edit-card:nth-child(5) {
+                grid-column: span 1;
+            }
+        }
+
+        /* ==================== VIDEO CARDS ==================== */
+        .edit-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: visible;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            aspect-ratio: 16 / 9;
+            display: none;
+        }
+
+        .edit-card.visible {
+            display: block;
+            animation: cardFadeIn 0.5s ease forwards;
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .card-media {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: var(--tertiary-dark);
+            overflow: visible;
+        }
+
+        .card-media.vertical-ratio {
+            aspect-ratio: 9 / 16; /* 1080x1920 aspect ratio only for vertical videos */
+        }
+
+        .card-media.square-ratio {
+            aspect-ratio: 1 / 1; /* 1080x1080 aspect ratio for square videos */
+        }
+
+        .card-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent-cyan);
+            opacity: 0.3;
+        }
+
+        .card-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 20px;
+        }
+
+        .edit-card:hover .card-preview {
+            transform: scale(1.1);
+        }
+
+        /* ==================== FULLSCREEN BUTTON ==================== */
+        .fullscreen-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 15;
+            backdrop-filter: blur(10px);
+        }
+
+        .edit-card:hover .fullscreen-btn {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .fullscreen-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.8);
+            transform: scale(1.2);
+        }
+
+        /* ==================== PLAY BUTTON ==================== */
+        .play-btn {
+            font-size: 48px;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.8);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+            z-index: 5;
+            backdrop-filter: blur(2px);
+        }
+
+        .edit-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0) 0%, rgba(0, 217, 255, 0.2) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .edit-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        /* ==================== VIDEO LOADING STATE ==================== */
+        .card-preview.loading {
+            background: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+            font-size: 24px;
+        }
+
+        .card-preview.loading::before {
+            content: "⟳";
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==================== VIDEO MODAL ==================== */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(10px);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            max-width: 100vw;
+            max-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-modal-content.vertical-ratio {
+            width: min(100vw, calc(100vh * 9 / 16)); /* Fit 1080x1920 aspect ratio */
+            height: min(100vh, calc(100vw * 16 / 9));
+            aspect-ratio: 9 / 16; /* 1080x1920 aspect ratio */
+        }
+
+        .video-modal-content.square-ratio {
+            width: min(100vw, 100vh); /* Fit 1080x1080 aspect ratio */
+            height: min(100vw, 100vh);
+            aspect-ratio: 1 / 1; /* 1080x1080 aspect ratio */
+        }
+
+        .modal-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ==================== CUSTOM VIDEO CONTROLS ==================== */
+        .custom-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .control-btn {
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .progress-container {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 100%;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-cyan);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .time-display {
+            color: var(--accent-cyan);
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        /* ==================== RESPONSIVE MODAL ==================== */
+        @media (max-width: 768px) {
+            .video-modal-content.vertical-ratio {
+                width: min(100vw, calc(100vh * 9 / 16));
+                height: min(100vh, calc(100vw * 16 / 9));
+            }
+
+            .video-modal-content.square-ratio {
+                width: min(100vw, 100vh);
+                height: min(100vw, 100vh);
+            }
+
+            .custom-controls {
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+                padding: 10px;
+                gap: 10px;
+            }
+
+            .control-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+
+            .time-display {
+                font-size: 12px;
+                min-width: 70px;
+            }
+
+            .modal-close-btn {
+                top: 15px;
+                right: 15px;
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+            }
+        }
+
+        .card-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 39, 0.95) 100%);
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            overflow: hidden;
+        }
+
+        .edit-card:hover .card-title {
+            transform: translateY(0);
+        }
+
+        .card-title h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            max-width: 70%;
+            word-break: break-word;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            padding: 0.35rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .edit-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 30px 60px rgba(0, 217, 255, 0.3),
+                        0 0 40px rgba(0, 217, 255, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* ==================== PROFILE SECTION ==================== */
+        .profile-section {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: none;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .profile-section.active {
+            display: block;
+        }
+
+        .profile-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.2);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 0 40px rgba(0, 217, 255, 0.5);
+        }
+
+        .profile-header h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-stat {
+            background: var(--tertiary-dark);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .profile-stat:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .profile-stat h3 {
+            color: var(--accent-cyan);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stat p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .bio {
+            background: var(--tertiary-dark);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        /* ==================== MY EDITS SECTION ==================== */
+        .edits-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: none;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .edits-section.active,
+        .edits-section.active-section {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ==================== EMPTY STATE ==================== */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ==================== TAG TOOLTIPS ==================== */
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 1rem;
+        }
+
+        .style-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(0, 153, 255, 0.2));
+            border: 1px solid rgba(0, 217, 255, 0.4);
+            color: var(--accent-cyan);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: help;
+            position: relative;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: ellipsis;
+            max-width: 120px;
+        }
+
+        .style-tag:hover {
+            border-color: var(--accent-cyan);
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.3), rgba(0, 153, 255, 0.3));
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary-dark);
+            border: 1px solid var(--accent-cyan);
+            color: var(--text-light);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: normal;
+            white-space: normal;
+            word-wrap: break-word;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+            max-width: 200px;
+            width: max-content;
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: var(--secondary-dark);
+        }
+
+        .style-tag:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            bottom: 130%;
+        }
+
+        .card-tags {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .edit-card:hover .card-tags {
+            opacity: 1;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+                letter-spacing: 1px;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .category-buttons {
+                gap: 0.7rem;
+            }
+
+            .tags-container {
+                gap: 0.7rem;
+            }
+
+            .tag-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+            }
+
+            .category-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- CURSOR GLOW ELEMENT -->
+    <div class="cursor-glow"></div>
+
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="logo">RSF</a>
+        <nav>
+            <a href="#profile">My Profile</a>
+            <a href="#edits">My Edits</a>
+        </nav>
+        <button class="theme-toggle dark" id="themeToggle">
+            <span>🌙</span>
+            <div class="toggle-circle">☀️</div>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- PROFILE SECTION -->
+        <section id="profile" class="profile-section">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">🎬</div>
+                    <h2>Rhys Steven Felizardo</h2>
+                    <p>Freelance Video Editor & Motion Designer</p>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-stat">
+                        <h3>30+</h3>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="profile-stat">
+                        <h3>1</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="profile-stat">
+                        <h3>100K</h3>
+                        <p>Views Across Edits</p>
+                    </div>
+                </div>
+
+                <div class="bio">
+                    <h3 style="color: var(--accent-cyan); margin-bottom: 1rem;">About Me</h3>
+                    <p>
+                        I'm a passionate video editor specializing in anime edits, K-drama compilations, and commercial content. 
+                        With 1 year of experience, I've developed a signature style that combines fluid transitions, 
+                        dynamic color grading, and perfectly synchronized audio. My work has garnered over 100K views across 
+                        multiple platforms. I work with Adobe Premiere Pro, After Effects, and DaVinci Resolve to bring 
+                        creative visions to life.
+                    </p>
+                    <br>
+                    <p>
+                        <strong>Specializations:</strong> Anime Edits, Cinematic Transitions, Color Grading, Motion Graphics, 
+                        Sound Design, Commercial Content, Wedding Videos, and YouTube Editing.
+                    </p>
+                    <br>
+                    <div class="contact-info">
+                        <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">Contact Me</h4>
+                        <p><strong>📘 Facebook:</strong> Rhys Felizardo</p>
+                        <p><strong>📧 Email:</strong> rhysstevenfelizardo@gmail.com</p>
+                        <p><strong>📱 Phone:</strong> 09764028507</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY EDITS SECTION -->
+        <section id="edits" class="edits-section active-section">
+            <h2 class="section-title">My Latest Edits</h2>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search by title, tags, styles, or category...">
+            </div>
+
+            <div class="tags-container">
+                <button class="tag-btn active" data-tag="all">All Edits</button>
+                <button class="tag-btn" data-tag="anime">Anime Edit</button>
+                <button class="tag-btn" data-tag="kdrama">KDrama Edit</button>
+                <button class="tag-btn" data-tag="tv-show">TV Show Edit</button>
+                <button class="tag-btn" data-tag="animation">Animation</button>
+                <button class="tag-btn" data-tag="school">School Edit</button>
+            </div>
+            
+            <div class="edits-grid" id="allEditsGrid">
+                <!-- All edits will be displayed here -->
+            </div>
+            
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <p>🔍 Try searching or selecting a tag to discover amazing edits!</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ==================== CURSOR GLOW ==================== 
+        const cursorGlow = document.querySelector('.cursor-glow');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // ==================== THEME TOGGLE ====================
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const body = document.body;
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeToggle.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            themeToggle.classList.toggle('dark');
+            
+            const newTheme = body.classList.contains('light-mode') ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // ==================== VIDEO DATA ====================
+        const tagDefinitions = {
+            'broll': 'B-Roll footage - supplementary shots that enhance the story',
+            'cinematic': 'High-end cinematic production quality and composition',
+            'fast-paced': 'Quick, energetic editing with rapid transitions',
+            'color-grade': 'Professional color correction and grading applied',
+            'transitions': 'Creative and smooth transition effects',
+            'motion-graphics': 'Animated text, overlays, and graphic elements',
+            'sync-audio': 'Perfectly synchronized audio and visual elements',
+            'vfx': 'Visual effects and digital enhancements',
+            'slow-motion': 'Slow-motion footage and effects',
+            'montage': 'Montage-style compilation of multiple clips',
+            'storytelling': 'Narrative-driven editing that tells a compelling story',
+            'text-manipulation': 'Creative text effects and typography',
+            '3d-tracking': '3D motion tracking and visual effects',
+            'commercial': 'Commercial-style production and editing',
+            'trailer': 'Trailer-style editing with dramatic reveals',
+            'vlog': 'Vlogging style with personal, documentary feel',
+            'sfx': 'Sound effects and audio design',
+            'audio-sync': 'Precise audio synchronization with visuals'
+        };
+
+        const videoEdits = [
+            {
+                id: 1,
+                title: 'Frieren Anime Edit',
+                tags: ['anime', 'tv-show'],
+                styles: ['storytelling', 'transitions', 'slow-motion', 'text-manipulation', 'color-grade'],
+                category: 'anime',
+                gradient: 'linear-gradient(135deg, #0099ff, #00d9ff)',
+                video: 'frieren.mp4',
+                verticalAspectRatio: true
+            },
+            {
+                id: 2,
+                title: 'SK8 Anime Montage',
+                tags: ['anime'],
+                styles: ['fast-paced', 'text-manipulation', 'transition'],
+                category: 'anime',
+                gradient: 'linear-gradient(135deg, #a855f7, #00d9ff)',
+                video: 'sk8a.mp4'
+            },
+            {
+                id: 3,
+                title: 'The Summer I Turned Pretty - Part 1',
+                tags: ['tv-show'],
+                styles: ['slow-motion', 'color-grade', 'storytelling'],
+                category: 'tv-show',
+                gradient: 'linear-gradient(135deg, #00d9ff, #a855f7)',
+                video: 'tsitp1.mp4',
+                squareAspectRatio: true
+            },
+            {
+                id: 4,
+                title: 'The Summer I Turned Pretty - Part 2',
+                tags: ['tiktok', 'tv-show'],
+                styles: ['slow-motion', 'color-grade', 'storytelling'],
+                category: 'tv-show',
+                gradient: 'linear-gradient(135deg, #a855f7, #0099ff)',
+                video: 'tsitp2.mp4'
+            },
+            {
+                id: 5,
+                title: 'Bon Iver Music Video',
+                tags: ['tv-show'],
+                styles: ['storytelling', 'color-grade', '3d-tracking', 'montage'],
+                category: 'tv-show',
+                gradient: 'linear-gradient(135deg, #0099ff, #a855f7)',
+                video: 'Bon Iver.mp4'
+            },
+            {
+                id: 6,
+                title: 'UCSP Film Project',
+                tags: ['school'],
+                styles: ['vlog', 'storytelling', 'vfx'],
+                category: 'school',
+                gradient: 'linear-gradient(135deg, #00d9ff, #0099ff)',
+                video: 'film ucsp.mp4'
+            },
+            {
+                id: 7,
+                title: 'Pathfit Group Project',
+                tags: ['animation', 'school'],
+                styles: ['montage', 'fast-paced', 'sync-audio', 'text-manipulation'],
+                category: 'animation',
+                gradient: 'linear-gradient(135deg, #a855f7, #00d9ff)',
+                video: 'Pathfit_Group3.mp4'
+            },
+            {
+                id: 8,
+                title: 'Sinemento Ala Alang Teatro',
+                tags: ['school'],
+                styles: ['vfx', 'cinematic', 'color-grade', 'trailer', 'text-manipulation', 'montage'],
+                category: 'school',
+                gradient: 'linear-gradient(135deg, #00d9ff, #a855f7)',
+                video: 'sinementoalaalangteatro.mp4'
+            },
+            {
+                id: 9,
+                title: '0501 Project',
+                tags: ['school'],
+                styles: ['storytelling', 'color-grade', 'broll'],
+                category: 'school',
+                gradient: 'linear-gradient(135deg, #a855f7, #0099ff)',
+                video: '0501.mp4'
+            },
+            {
+                id: 10,
+                title: 'Plant-Based Cooking',
+                tags: ['animation'],
+                styles: ['audio-sync'],
+                category: 'animation',
+                gradient: 'linear-gradient(135deg, #0099ff, #a855f7)',
+                video: 'plantbase.mp4',
+                verticalAspectRatio: true
+            },
+            {
+                id: 11,
+                title: 'Cook It Tutorial',
+                tags: ['school'],
+                styles: ['commercial', 'storytelling', 'motion-graphics', 'color-grade'],
+                category: 'school',
+                gradient: 'linear-gradient(135deg, #00d9ff, #0099ff)',
+                video: 'Cookit.mp4'
+            },
+            {
+                id: 12,
+                title: 'Cars NVO Edit',
+                tags: ['tv-show'],
+                styles: ['text-manipulation', 'sfx', 'fast-paced', 'transition'],
+                category: 'tv-show',
+                gradient: 'linear-gradient(135deg, #a855f7, #00d9ff)',
+                video: 'carsnvo_1.mp4'
+            },
+            {
+                id: 13,
+                title: 'Public Service Announcement',
+                tags: ['animation'],
+                styles: ['text-manipulation', 'animation', 'audio-sync'],
+                category: 'animation',
+                gradient: 'linear-gradient(135deg, #0099ff, #00d9ff)',
+                video: 'PSAwthoutacefinalmp4.mp4'
+            },
+            {
+                id: 14,
+                title: 'Am I The Asshole?',
+                tags: ['animation'],
+                styles: ['storytelling', 'fast-paced', 'text-manipulation'],
+                category: 'animation',
+                gradient: 'linear-gradient(135deg, #00d9ff, #a855f7)',
+                video: 'aita1.mp4',
+                verticalAspectRatio: true
+            },
+            {
+                id: 15,
+                title: '2FSAT Edit',
+                tags: ['kdrama'],
+                styles: ['slow-motion', 'storytelling', 'transition', 'color-grade', 'text-manipulation'],
+                category: 'kdrama',
+                gradient: 'linear-gradient(135deg, #a855f7, #0099ff)',
+                video: '2fsat.mp4'
+            },
+            {
+                id: 16,
+                title: 'Shin TikTok Style',
+                tags: ['anime'],
+                styles: ['fast-paced', 'text-manipulation', 'transition'],
+                category: 'anime',
+                gradient: 'linear-gradient(135deg, #0099ff, #a855f7)',
+                video: 'shin tiktok.mp4'
+            },
+            {
+                id: 17,
+                title: 'Toy Story Edit',
+                tags: ['tv-show'],
+                styles: ['storytelling', 'color-grade', 'cinematic', 'audio-sync', 'transition'],
+                category: 'tv-show',
+                gradient: 'linear-gradient(135deg, #a855f7, #00d9ff)',
+                video: 'toy story.mp4'
+            },
+            {
+                id: 18,
+                title: 'Solo Leveling Edit',
+                tags: ['anime'],
+                styles: ['fast-paced', 'vfx'],
+                category: 'anime',
+                gradient: 'linear-gradient(135deg, #0099ff, #00d9ff)',
+                video: 'solo leveling.mp4',
+                verticalAspectRatio: true
+            },
+            {
+                id: 19,
+                title: 'Jujutsu Kaisen Edit',
+                tags: ['anime'],
+                styles: ['fast-paced', 'storytelling', 'text-manipulation', 'transition'],
+                category: 'anime',
+                gradient: 'linear-gradient(135deg, #00d9ff, #a855f7)',
+                video: 'jjjkkkk.mp4',
+                verticalAspectRatio: true
+            }
+        ];
+
+        // ==================== CUSTOM MODAL FULLSCREEN ====================
+        function toggleFullscreen(video, edit = null) {
+            const modal = document.createElement('div');
+            modal.className = 'video-modal';
+            modal.innerHTML = `
+                <div class="video-modal-content ${edit && edit.verticalAspectRatio ? 'vertical-ratio' : ''} ${edit && edit.squareAspectRatio ? 'square-ratio' : ''}">
+                    <button class="modal-close-btn" title="Close">&times;</button>
+                    <video class="modal-video" loop playsinline>
+                        <source src="${video.querySelector('source').src}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="custom-controls">
+                        <button class="control-btn play-pause-btn" title="Play/Pause">▶</button>
+                        <button class="control-btn mute-btn" title="Mute/Unmute">🔊</button>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                        </div>
+                        <span class="time-display">0:00 / 0:00</span>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+
+            const modalVideo = modal.querySelector('.modal-video');
+            const closeBtn = modal.querySelector('.modal-close-btn');
+            const playPauseBtn = modal.querySelector('.play-pause-btn');
+            const muteBtn = modal.querySelector('.mute-btn');
+            const progressContainer = modal.querySelector('.progress-container');
+            const progressFill = modal.querySelector('.progress-fill');
+            const timeDisplay = modal.querySelector('.time-display');
+
+            // Set video to current time if it was playing
+            modalVideo.currentTime = video.currentTime;
+            modalVideo.muted = false;
+            modalVideo.play();
+
+            // Update play/pause button
+            const updatePlayPauseBtn = () => {
+                playPauseBtn.textContent = modalVideo.paused ? '▶' : '⏸';
+            };
+
+            // Update mute button
+            const updateMuteBtn = () => {
+                muteBtn.textContent = modalVideo.muted ? '🔇' : '🔊';
+            };
+
+            // Update progress bar
+            const updateProgress = () => {
+                const progress = (modalVideo.currentTime / modalVideo.duration) * 100;
+                progressFill.style.width = `${progress}%`;
+            };
+
+            // Update time display
+            const updateTimeDisplay = () => {
+                const currentTime = formatTime(modalVideo.currentTime);
+                const duration = formatTime(modalVideo.duration || 0);
+                timeDisplay.textContent = `${currentTime} / ${duration}`;
+            };
+
+            // Format time helper
+            const formatTime = (seconds) => {
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs.toString().padStart(2, '0')}`;
+            };
+
+            // Control event listeners
+            playPauseBtn.addEventListener('click', () => {
+                if (modalVideo.paused) {
+                    modalVideo.play();
+                } else {
+                    modalVideo.pause();
+                }
+            });
+
+            muteBtn.addEventListener('click', () => {
+                modalVideo.muted = !modalVideo.muted;
+                updateMuteBtn();
+            });
+
+            progressContainer.addEventListener('click', (e) => {
+                const rect = progressContainer.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const percentage = clickX / rect.width;
+                modalVideo.currentTime = percentage * modalVideo.duration;
+            });
+
+            // Video event listeners
+            modalVideo.addEventListener('play', updatePlayPauseBtn);
+            modalVideo.addEventListener('pause', updatePlayPauseBtn);
+            modalVideo.addEventListener('timeupdate', () => {
+                updateProgress();
+                updateTimeDisplay();
+            });
+            modalVideo.addEventListener('loadedmetadata', updateTimeDisplay);
+
+            // Initialize controls
+            updatePlayPauseBtn();
+            updateMuteBtn();
+
+            // Close modal function
+            const closeModal = () => {
+                modalVideo.pause();
+                document.body.removeChild(modal);
+            };
+
+            // Event listeners
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            // Keyboard support
+            document.addEventListener('keydown', function tempKeyHandler(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    document.removeEventListener('keydown', tempKeyHandler);
+                }
+            });
+        }
+        function createEditCard(edit) {
+            const card = document.createElement('div');
+            card.className = 'edit-card visible';
+            card.dataset.tags = edit.tags.join(',');
+            card.dataset.title = edit.title.toLowerCase();
+            
+            // Create style tags with tooltips
+            const styleTagsHTML = edit.styles.map(style => 
+                `<span class="style-tag">${style.replace(/-/g, ' ')}<div class="tooltip">${tagDefinitions[style] || style}</div></span>`
+            ).join('');
+            
+            card.innerHTML = `
+                <div class="card-media ${edit.verticalAspectRatio ? 'vertical-ratio' : ''} ${edit.squareAspectRatio ? 'square-ratio' : ''}">
+                    ${edit.video ? `
+                        <video class="card-preview" loop playsinline preload="metadata" poster="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMGEwZTJmIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMDBkOWZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iMC4zZW0iPkxvYWRpbmcuLi48L3RleHQ+Cjwvc3ZnPg==">
+                            <source src="${edit.video}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <button class="fullscreen-btn" title="Fullscreen">⛶</button>
+                    ` : `
+                        <div class="card-preview" style="background: ${edit.gradient};">
+                            <div class="card-placeholder">▶</div>
+                        </div>
+                    `}
+                    <div class="card-overlay"></div>
+                    <div class="card-tags">
+                        ${styleTagsHTML}
+                    </div>
+                    <div class="card-title">
+                        <div>
+                            <h3>${edit.title}</h3>
+                        </div>
+                        <span class="card-tag">${edit.category}</span>
+                    </div>
+                </div>
+            `;
+
+            // Hover-to-play effect
+            card.addEventListener('mouseenter', () => {
+                const video = card.querySelector('video');
+                if (video) {
+                    video.play().catch(() => {
+                        // Fallback for autoplay restrictions - show play button
+                        const overlay = card.querySelector('.card-overlay');
+                        overlay.innerHTML = '<div class="play-btn">▶</div>';
+                        overlay.style.opacity = '1';
+                        overlay.style.display = 'flex';
+                    });
+                } else {
+                    const preview = card.querySelector('.card-preview');
+                    preview.style.animation = 'pulse 0.6s ease-in-out';
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                const video = card.querySelector('video');
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                    // Hide play button
+                    const overlay = card.querySelector('.card-overlay');
+                    overlay.innerHTML = '';
+                    overlay.style.opacity = '0';
+                } else {
+                    const preview = card.querySelector('.card-preview');
+                    preview.style.animation = '';
+                }
+            });
+
+            // Fullscreen functionality
+            const video = card.querySelector('video');
+            const fullscreenBtn = card.querySelector('.fullscreen-btn');
+
+            if (video && fullscreenBtn) {
+                // Fullscreen button click
+                fullscreenBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFullscreen(video, edit);
+                });
+
+                // Double-click for fullscreen
+                card.addEventListener('dblclick', () => {
+                    toggleFullscreen(video, edit);
+                });
+
+                // Click on overlay to play/pause when not autoplaying
+                const overlay = card.querySelector('.card-overlay');
+                overlay.addEventListener('click', () => {
+                    if (video.paused) {
+                        video.play();
+                        overlay.style.opacity = '0';
+                    } else {
+                        video.pause();
+                        overlay.innerHTML = '<div class="play-btn">▶</div>';
+                        overlay.style.opacity = '1';
+                    }
+                });
+
+                // Video loading states
+                video.addEventListener('loadstart', () => {
+                    video.classList.add('loading');
+                });
+
+                video.addEventListener('canplay', () => {
+                    video.classList.remove('loading');
+                });
+
+                video.addEventListener('error', () => {
+                    video.classList.remove('loading');
+                    console.error('Video failed to load:', edit.video);
+                });
+            }
+
+            return card;
+        }
+
+        // ==================== FILTER & SEARCH ====================
+        const searchInput = document.getElementById('searchInput');
+        const tagButtons = document.querySelectorAll('.tag-btn');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const editsGrid = document.getElementById('editsGrid');
+        const allEditsGrid = document.getElementById('allEditsGrid');
+        const emptyState = document.getElementById('emptyState');
+        let activeTags = new Set();
+
+        function renderCards(grid, edits) {
+            grid.innerHTML = '';
+            edits.forEach(edit => {
+                grid.appendChild(createEditCard(edit));
+            });
+        }
+
+        function filterEdits() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            const filtered = videoEdits.filter(edit => {
+                const matchesSearch = edit.title.toLowerCase().includes(searchTerm) || 
+                                     edit.tags.some(tag => tag.toLowerCase().includes(searchTerm)) ||
+                                     edit.styles.some(style => style.toLowerCase().includes(searchTerm)) ||
+                                     edit.category.toLowerCase().includes(searchTerm) ||
+                                     searchTerm === '';
+                const matchesTags = activeTags.size === 0 || 
+                                   edit.tags.some(tag => activeTags.has(tag));
+                
+                return matchesSearch && matchesTags;
+            });
+
+            renderCards(allEditsGrid, filtered);
+
+            emptyState.style.display = filtered.length === 0 ? 'block' : 'none';
+
+            // Add animation to newly visible cards
+            const visibleCards = document.querySelectorAll('.edit-card');
+            visibleCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.05}s`;
+            });
+        }
+
+        function filterEditsByCategory(category) {
+            let filtered;
+            if (category === 'all') {
+                filtered = videoEdits;
+            } else {
+                filtered = videoEdits.filter(edit => edit.tags.includes(category));
+            }
+            renderCards(allEditsGrid, filtered);
+        }
+
+        // Tag button click handler
+        tagButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tag = btn.dataset.tag;
+                
+                if (activeTags.has(tag)) {
+                    activeTags.delete(tag);
+                    btn.classList.remove('active');
+                } else {
+                    activeTags.add(tag);
+                    btn.classList.add('active');
+                }
+                
+                filterEdits();
+            });
+        });
+
+        // Category button event listeners for My Edits
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.category;
+                filterEditsByCategory(currentCategory);
+            });
+        });
+
+        // Search input handler with debounce
+        let searchTimeout;
+        searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(filterEdits, 200);
+        });
+
+        // ==================== SMOOTH NAVIGATION ====================
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                
+                // Hide all sections
+                document.querySelectorAll('.home-section, .profile-section, .edits-section').forEach(section => {
+                    section.classList.remove('active', 'active-section');
+                });
+
+                // Show target section
+                if (targetId === 'profile') {
+                    document.querySelector('.profile-section').classList.add('active');
+                } else if (targetId === 'edits') {
+                    document.querySelector('.edits-section').classList.add('active', 'active-section');
+                }
+
+                // Scroll to section
+                document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ==================== INITIAL RENDER ====================
+        filterEdits();
+
+        // ==================== PULSE ANIMATION ====================
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
